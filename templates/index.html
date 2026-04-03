@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Ticker — Avenir</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+    <header>
+        <div class="logo"><div class="logo-icon pulse">LIVE</div><span>Market Ticker</span></div>
+        <div class="status" id="status">Connecting...</div>
+    </header>
+
+    <!-- Order Flow -->
+    <div class="flow-bar">
+        <div class="flow-buy" id="flow-buy-bar" style="width:50%"></div>
+        <div class="flow-sell" id="flow-sell-bar" style="width:50%"></div>
+    </div>
+    <div class="flow-labels">
+        <span class="pos" id="flow-buy-label">Buy: --</span>
+        <span>BTC Order Flow</span>
+        <span class="neg" id="flow-sell-label">Sell: --</span>
+    </div>
+
+    <!-- Price Ticker -->
+    <div class="ticker-grid" id="ticker-grid"></div>
+
+    <!-- Bottom panels -->
+    <div class="panels">
+        <div class="panel">
+            <h3>BTC Order Book Depth</h3>
+            <div class="depth-container">
+                <div class="depth-side">
+                    <div class="depth-header pos">Bids (Buyers)</div>
+                    <div id="depth-bids"></div>
+                </div>
+                <div class="depth-side">
+                    <div class="depth-header neg">Asks (Sellers)</div>
+                    <div id="depth-asks"></div>
+                </div>
+            </div>
+        </div>
+        <div class="panel">
+            <h3>Recent BTC Trades</h3>
+            <div class="trades-list" id="trades-list"></div>
+        </div>
+    </div>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
